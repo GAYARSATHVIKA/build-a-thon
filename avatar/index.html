@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Fitting Room - Try On Clothes Virtually</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-tshirt"></i>
+                <span>VirtualFit</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#catalog" class="nav-link">Catalog</a>
+                <a href="#outfits" class="nav-link">My Outfits</a>
+                <a href="#measurements" class="nav-link">Measurements</a>
+                <a href="#trends" class="nav-link">Trends</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-icon" id="wishlistBtn">
+                    <i class="fas fa-heart"></i>
+                    <span class="badge" id="wishlistCount">0</span>
+                </button>
+                <button class="btn-icon" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+                <button class="btn-icon" id="accessibilityBtn">
+                    <i class="fas fa-universal-access"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h1>Virtual Fitting Room</h1>
+                <p>Try on clothes virtually with our AI-powered fitting room. Get perfect fits every time!</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" id="startFittingBtn">
+                        <i class="fas fa-magic"></i>
+                        Start Virtual Fitting
+                    </button>
+                    <button class="btn btn-secondary" id="browseCatalogBtn">
+                        <i class="fas fa-search"></i>
+                        Browse Catalog
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="avatar-container" id="avatarContainer">
+                    <div class="avatar" id="virtualAvatar">
+                        <div class="avatar-body">
+                            <div class="avatar-face" id="virtualAvatarFace"></div>
+                            <div class="body-head"></div>
+                            <div class="body-torso"></div>
+                            <div class="body-waist"></div>
+                            <div class="body-hips"></div>
+                            <div class="body-legs"></div>
+                        </div>
+                        <div class="avatar-clothes" id="avatarClothes"></div>
+                    </div>
+                </div>
+                
+                <!-- 3D Avatar (Ready Player Me) -->
+                <div class="rpm-wrapper">
+                    <div class="rpm-header">
+                        <span>Create your 3D avatar</span>
+                        <button class="btn btn-secondary" id="openRpmBtn">
+                            <i class="fas fa-user-astronaut"></i>
+                            3D Avatar
+                        </button>
+                    </div>
+                    <div class="rpm-container" id="rpmContainer" aria-label="3D Avatar Creator">
+                        <iframe id="rpmFrame" title="Ready Player Me" allow="camera *; microphone *; clipboard-write" src="" hidden></iframe>
+                        <div class="rpm-placeholder" id="rpmPlaceholder">
+                            <div class="placeholder-face">🙂</div>
+                            <div>Click "3D Avatar" to open the creator</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Measurements Section -->
+        <section id="measurements" class="measurements-section">
+            <div class="container">
+                <h2>Your Measurements</h2>
+                <p>Enter your measurements for accurate virtual fitting</p>
+                
+                <div class="measurements-form">
+                    <div class="form-group">
+                        <label for="height">Height (cm)</label>
+                        <input type="number" id="height" placeholder="170" min="100" max="250">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" placeholder="65" min="30" max="200">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="chest">Chest (cm)</label>
+                        <input type="number" id="chest" placeholder="90" min="60" max="150">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="waist">Waist (cm)</label>
+                        <input type="number" id="waist" placeholder="75" min="50" max="120">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="hips">Hips (cm)</label>
+                        <input type="number" id="hips" placeholder="95" min="60" max="150">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="inseam">Inseam (cm)</label>
+                        <input type="number" id="inseam" placeholder="80" min="50" max="100">
+                    </div>
+                    
+                    <button class="btn btn-primary" id="saveMeasurementsBtn">
+                        <i class="fas fa-save"></i>
+                        Save Measurements
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalog Section -->
+        <section id="catalog" class="catalog-section">
+            <div class="container">
+                <h2>Fashion Catalog</h2>
+                
+                <div class="catalog-filters">
+                    <div class="filter-group">
+                        <label>Category</label>
+                        <select id="categoryFilter">
+                            <option value="all">All Categories</option>
+                            <option value="tops">Tops</option>
+                            <option value="bottoms">Bottoms</option>
+                            <option value="dresses">Dresses</option>
+                            <option value="outerwear">Outerwear</option>
+                            <option value="accessories">Accessories</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Brand</label>
+                        <select id="brandFilter">
+                            <option value="all">All Brands</option>
+                            <option value="nike">Nike</option>
+                            <option value="adidas">Adidas</option>
+                            <option value="zara">Zara</option>
+                            <option value="h&m">H&M</option>
+                            <option value="uniqlo">Uniqlo</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Occasion</label>
+                        <select id="occasionFilter">
+                            <option value="all">All Occasions</option>
+                            <option value="casual">Casual</option>
+                            <option value="formal">Formal</option>
+                            <option value="work">Work</option>
+                            <option value="party">Party</option>
+                            <option value="sport">Sport</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Size</label>
+                        <select id="sizeFilter">
+                            <option value="all">All Sizes</option>
+                            <option value="xs">XS</option>
+                            <option value="s">S</option>
+                            <option value="m">M</option>
+                            <option value="l">L</option>
+                            <option value="xl">XL</option>
+                            <option value="xxl">XXL</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="catalog-grid" id="catalogGrid">
+                    <!-- Items will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Outfits Section -->
+        <section id="outfits" class="outfits-section">
+            <div class="container">
+                <h2>My Outfits</h2>
+                <div class="outfit-builder">
+                    <div class="outfit-canvas" id="outfitCanvas">
+                        <div class="avatar" id="outfitAvatar">
+                            <div class="avatar-body">
+                                <div class="avatar-face" id="outfitAvatarFace"></div>
+                                <div class="body-head"></div>
+                                <div class="body-torso"></div>
+                                <div class="body-waist"></div>
+                                <div class="body-hips"></div>
+                                <div class="body-legs"></div>
+                            </div>
+                            <div class="avatar-clothes" id="outfitClothes"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="outfit-controls">
+                        <button class="btn btn-primary" id="saveOutfitBtn">
+                            <i class="fas fa-save"></i>
+                            Save Outfit
+                        </button>
+                        <button class="btn btn-secondary" id="shareOutfitBtn">
+                            <i class="fas fa-share"></i>
+                            Share Outfit
+                        </button>
+                        <button class="btn btn-outline" id="clearOutfitBtn">
+                            <i class="fas fa-trash"></i>
+                            Clear Outfit
+                        </button>
+                    </div>
+                    
+                    <aside class="outfit-info" id="outfitInfo">
+                        <h4>Applied Items</h4>
+                        <div id="outfitInfoList" class="outfit-info-list"></div>
+                        <div class="outfit-info-total">
+                            <span>Total</span>
+                            <span id="outfitInfoTotal">$0.00</span>
+                        </div>
+                    </aside>
+                </div>
+                
+                <div class="saved-outfits" id="savedOutfits">
+                    <h3>Saved Outfits</h3>
+                    <div class="outfits-grid" id="outfitsGrid">
+                        <!-- Saved outfits will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trends Section -->
+        <section id="trends" class="trends-section">
+            <div class="container">
+                <h2>Fashion Trends & Recommendations</h2>
+                <div class="trends-content">
+                    <div class="trend-cards" id="trendCards">
+                        <!-- Trend cards will be dynamically loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal" id="itemModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body" id="modalBody">
+                <!-- Item details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Accessibility Panel -->
+    <div class="accessibility-panel" id="accessibilityPanel">
+        <h3>Accessibility Options</h3>
+        <div class="accessibility-options">
+            <label class="checkbox-label">
+                <input type="checkbox" id="highContrast">
+                High Contrast Mode
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" id="largeText">
+                Large Text
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" id="screenReader">
+                Screen Reader Mode
+            </label>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

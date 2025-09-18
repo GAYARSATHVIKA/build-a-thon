@@ -1,0 +1,8 @@
+[
+  { "id": 1, "name": "Casual Tee", "category": "tops", "icon": "\uD83D\uDC55", "swatch": "#8ec5fc" },
+  { "id": 2, "name": "Denim Jeans", "category": "bottoms", "icon": "\uD83D\uDC56", "swatch": "#b6e0fe" },
+  { "id": 3, "name": "Summer Dress", "category": "dresses", "icon": "\uD83D\uDC57", "swatch": "#fdb7d7" },
+  { "id": 4, "name": "Blazer", "category": "outerwear", "icon": "\uD83E\uDDE5", "swatch": "#c3bff7" },
+  { "id": 5, "name": "Sneakers", "category": "accessories", "icon": "\uD83D\uDC5F", "swatch": "#ffd6a5" }
+]
+
